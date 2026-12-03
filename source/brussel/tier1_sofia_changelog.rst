@@ -4,9 +4,21 @@
 Tier-1 sofia changelog
 ######################
 
+2026-12-02
+----------
+* Roll-out of core system upgrades to all compute and login nodes. This
+  update includes Linux kernel version 5.14.0-741.29.1.el9_9.x86_64, GPFS
+  storage driver version 5.2.3.10, DOCA-OFED network driver version 3.6.0 and
+  NVIDIA GPU driver version 620.70.10.
+* Increased the local cache size and file limit of the GPFS scratch storage on
+  all compute nodes and login nodes.
+* Improved the redundancy and reliability of the virtualization platform on the
+  cluster serving non-compute services.
+
 2026-11-26
 ----------
-* Memory reserved for OS on compute nodes increased from 8GB to 20GB, causing a slight decrease of the available memory per CPU core on jobs.
+* Memory reserved for OS on compute nodes increased from 8GB to 20GB, causing a
+  slight decrease of the available memory per CPU core on jobs.
 
 2026-11-06
 ----------
