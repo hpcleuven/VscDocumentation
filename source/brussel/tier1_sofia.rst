@@ -455,6 +455,23 @@ temporary data that is not shared or visible to other users.
    at the end of the active session**. For compute nodes this is at the end
    of your job and for login nodes whenever you log out of the cluster.
 
+.. _sofia_scientific_software:
+
+Scientific software
+===================
+
+A wide range of scientific libraries, tools, and applications is installed
+locally using :ref:`EasyBuild <easybuild>` and made available via the
+:ref:`module system <module_system_basics>`.
+
+The :ref:`EESSI software stack <using-eessi>` is also available on Sofia,
+complementing the local software stack by providing access to a wide range
+of additional scientific software.
+
+If the software you require is not available in either software stack, feel
+free to submit a software installation request to `support@vscentrum.be
+<mailto:support@vscentrum.be>`__.
+
 .. _sofia_job_submission:
 
 Job submission
