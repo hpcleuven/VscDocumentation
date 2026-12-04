@@ -3,11 +3,12 @@
 Using EESSI
 ===========
 
-The `European Environment for Scientific Software Installations <https://www.eessi.io>`_
-(EESSI, pronounced as "easy") provides an additional stack of scientific
-software, alongside installations which are provided locally and located in the
-``/apps/${VSC_INSTITUTE}`` directory. Compared to the local installations,
-EESSI offers several advantages to VSC users:
+The `European Environment for Scientific Software Installations
+<https://www.eessi.io>`_ (EESSI, pronounced as "easy") provides an additional
+stack of scientific software, alongside central software installations which
+are provided locally and located in the ``/apps/${VSC_INSTITUTE}`` directory.
+Compared to the local installations, EESSI offers several advantages to VSC
+users:
 
 * Since EESSI is a collaboration between many partners within the HPC community, a
   wide range of scientific software is readily available and can be streamed
@@ -101,7 +102,7 @@ and some commands need to be run to set up EESSI in your session.
       :sync: vub
 
       Loading an EESSI module automatically switches the module environment
-      from the local software stack to the EESSI software stack, hiding the
+      from the central software stack to the EESSI software stack, hiding the
       locally installed modules:
 
       .. code-block:: shell
@@ -113,7 +114,7 @@ and some commands need to be run to set up EESSI in your session.
       :sync: sofia
 
       Loading an EESSI module automatically switches the module environment
-      from the local software stack to the EESSI software stack, hiding the
+      from the central software stack to the EESSI software stack, hiding the
       locally installed modules:
 
       .. code-block:: shell
