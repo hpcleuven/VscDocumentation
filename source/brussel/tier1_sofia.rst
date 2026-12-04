@@ -460,9 +460,9 @@ temporary data that is not shared or visible to other users.
 Scientific software
 ===================
 
-The local software stack provides a wide range of scientific libraries, tools,
-and applications centrally installed using :ref:`EasyBuild <easybuild>` and
-made available via the :ref:`module system <module_system_basics>`.
+The central software stack comprises a wide range of scientific libraries,
+tools, and applications installed locally using :ref:`EasyBuild <easybuild>`
+and made available via the :ref:`module system <module_system_basics>`.
 
 The :ref:`EESSI software stack <using-eessi>` is also available on **sofia**,
 complementing the local software stack by providing access to a wide range
