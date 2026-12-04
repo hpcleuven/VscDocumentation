@@ -465,7 +465,7 @@ tools, and applications installed locally using :ref:`EasyBuild <easybuild>`
 and made available via the :ref:`module system <module_system_basics>`.
 
 The :ref:`EESSI software stack <using-eessi>` is also available on **sofia**,
-complementing the local software stack by providing access to a wide range
+complementing the central software stack by providing access to a wide range
 of additional scientific software.
 
 If the software you require is not available in either software stack, feel
