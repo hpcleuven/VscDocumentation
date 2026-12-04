@@ -6,9 +6,8 @@ Using EESSI
 The `European Environment for Scientific Software Installations
 <https://www.eessi.io>`_ (EESSI, pronounced as "easy") provides an additional
 stack of scientific software, alongside central software installations which
-are provided locally and located in the ``/apps/${VSC_INSTITUTE}`` directory.
-Compared to the local installations, EESSI offers several advantages to VSC
-users:
+are provided locally.  Compared to the local installations, EESSI offers
+several advantages to VSC users:
 
 * Since EESSI is a collaboration between many partners within the HPC community, a
   wide range of scientific software is readily available and can be streamed
@@ -143,10 +142,12 @@ with the EESSI software stack instead of locally installed modules. For example:
    -- /cvmfs/software.eessi.io/versions/2025.06/software/linux/x86_64/intel/skylake_avx512/modules/all --
       GROMACS/2025.2-foss-2025a
 
-The path above the listed module indicates that the module is provided by
-EESSI. Note that EESSI automatically selects the most appropriate software
-stack for the CPU architecture of the node on which the setup commands are
-executed.
+The path starting with ``/cvmfs/software.eessi.io`` above the listed
+module indicates that the module is provided by EESSI (as opposed to
+locally installed modules under ``/apps/${VSC_INSTITUTE}``).
+Note that EESSI automatically selects the most appropriate software
+stack for the CPU architecture of the node on which the setup
+commands are executed.
 
 .. _eessi-switch-back:
 
