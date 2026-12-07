@@ -11,7 +11,7 @@ How to find available Julia packages?
 
 * The software module called ``Julia`` provides a standard installation of
   Julia without any extra packages
-* Some specific Julia packages can be provided with their own software modules
+* Some specific Julia packages can be provided through their own software modules
   (*e.g.* ``IJulia``)
 
 Installing Julia packages
@@ -22,10 +22,11 @@ clusters provide a base installation of Julia that allows installing your own
 packages on top of it.
 
 Loading a Julia software module will enable the ``julia`` command to launch the
-Julia shell or execute commands in Julia. Then you can use the ``Pkg.add()``
-command in Julia as usual to install additional packages. New packages will be
-installed in the active project environment, which by default is the shared
-environment in your personal *depot* (``~/.julia``).
+Julia shell or execute commands in Julia. Then you can use
+`Pkg <https://pkgdocs.julialang.org/v1/api/#Package-API-Reference>`__'s
+``Pkg.add()`` command in Julia as usual to install additional packages. New
+packages will be installed in the active project environment, which by default
+is the shared environment in your personal *depot* (``~/.julia``).
 
 1. Load a Julia module
 
