@@ -4,28 +4,28 @@ R package management
 ====================
 
 There are thousands of R packages available online. The most popular
-indexed repositories are `CRAN`_ and `Bioconductor`_. While you can also find
+indexed repositories are `CRAN`_ and `Bioconductor`_. You can also find
 many single package repositories on `GitHub`_.
 
 How to find available R packages in modules?
 --------------------------------------------
 
 * The module **R** provides a basic installation with a minimum set of R
-  packages just to allow development in R (*e.g.* with :ref:`devtools <r_devtools>`)
+  packages just to allow development in R (*e.g.* with :ref:`devtools <r_devtools>`).
 * The module **R-bundle-CRAN** provides an extensive collection of R packages
-  from the `CRAN`_ repository. Packages cover all scientific domains.
+  from the `CRAN`_ repository. Packages cover many different scientific domains.
 * The module **R-bundle-Bioconductor** provides an extensive collection of R
   packages from the `Bioconductor`_ repository. Packages cover the bio sciences.
-* Some R packages can be provided with specific modules. This happens for R
-  packages that need a large collections of libraries (*e.g.* INLA, Seurat) or
-  for R packages that need specific non-R dependencies (*e.g.* RPostgreSQL)
+* Some R packages can be provided by specific modules. This happens for R
+  packages that need a large collection of libraries (*e.g.* INLA, Seurat) or
+  for R packages that need specific non-R dependencies (*e.g.* RPostgreSQL).
 
 R packages as module extensions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-R package are typically installed as extensions in software modules that bundle
+R packages are typically installed as extensions in software modules that bundle
 many of them. Hence, the name of software modules alone might not be useful to
-find a particular R Package. It is necessary to search them with the ``module``
+find a particular R Package. It is necessary to search for them with the ``module``
 command.
 
 1. Use ``module spider`` to find the available extensions for some R package.
@@ -66,6 +66,9 @@ command.
 
         R-bundle-CRAN/2024.11-foss-2024a
 
+This example shows that (on the cluster where it was executed) the ggplot2 library with
+version 3.5.1 is made available by loading the R-bundle-CRAN/2024.11-foss-2024a module.
+
 Installing your own R packages
 ------------------------------
 
@@ -75,7 +78,7 @@ requirements. In such a case, you can install those R packages locally on your
 own.
 
 The sections below explain different methods to carry out the installation of R
-packages in VSC clusters. In general, installing software with R is relative
+packages in VSC clusters. In general, installing software with R is relatively
 simple but it is important to note the following caveats and potential
 pitfalls:
 
@@ -153,7 +156,7 @@ using it on complex projects:
   in R. Any future installation might upgrade some package and break your
   environment.
 
-* *No isolation*: Installed packages are tight to a single version of R, but
+* *No isolation*: Installed packages are tied to a single version of R, but
   there is no way to easily activate/deactivate them. So whenever that specific
   version of R is used, those packages will be active in your environment.
 
