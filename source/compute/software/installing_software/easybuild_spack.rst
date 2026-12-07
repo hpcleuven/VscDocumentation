@@ -3,7 +3,7 @@
 EasyBuild and Spack
 ===================
 
-`EasyBuild <https://easybuild.io>`_ and `Spack <https://spack.io>`_ are the two most prominent tools
+`EasyBuild <https://easybuild.io>`__ and `Spack <https://spack.io>`__ are the two most prominent tools
 that can be used to automate the installation of software from source code on HPC systems.
 
 Both tools significantly facilitate software installation, and tap into the broad expertise of their respective communities.
@@ -11,6 +11,8 @@ On the other hand, there is an *initial learning curve* for both. Unless you
 have some experience with compilers and manually installing software, you should
 consider other approaches to installing your software (see the other pages in
 this section).
+
+.. _easybuild:
 
 EasyBuild
 ---------

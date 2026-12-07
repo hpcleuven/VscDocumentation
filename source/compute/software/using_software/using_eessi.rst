@@ -3,24 +3,24 @@
 Using EESSI
 ===========
 
-The `European Environment for Scientific Software Installations <https://www.eessi.io>`_
-(EESSI, pronounced as "easy") provides an additional stack of scientific
-software, next to installations which are provided locally and located in the
-``/apps/${VSC_INSTITUTE}`` directory. Compared to the local installations, the advantages
-of EESSI for VSC users are:
+The `European Environment for Scientific Software Installations
+<https://www.eessi.io>`_ (EESSI, pronounced as "easy") provides an additional
+stack of scientific software, alongside central software installations which
+are provided locally.  Compared to the local installations, EESSI offers
+several advantages to VSC users:
 
-* Since EESSI is a collaboration between many partners of the HPC community, a
+* Since EESSI is a collaboration between many partners within the HPC community, a
   wide range of scientific software is readily available and can be streamed
-  on-demand. This means users no longer need to wait for a support team to do
-  the local installation, provided the required modules are
-  `available in EESSI <https://www.eessi.io/docs/available_software>`_.
-* EESSI distributes software using `CernVM-FS <https://cernvm.cern.ch/fs/>`_, which provides good
-  performance when accessing software.
+  on-demand. This means users no longer need to wait for a support team to
+  install the software locally, provided the required modules are `available in
+  EESSI <https://www.eessi.io/docs/available_software>`_.
+* EESSI distributes software using `CernVM-FS <https://cernvm.cern.ch/fs/>`_,
+  which provides efficient access to software through caching.
 * Because EESSI works on a large range of systems, including laptops, HPC
-  clusters and cloud infrastructure, workflows making use of EESSI software
-  are portable.
+  clusters and cloud infrastructure, workflows using EESSI software are
+  portable.
 
-If you want to know more details, you can have a look at the
+For more details, have a look at the
 `introductory EESSI documentation <https://www.eessi.io/docs/overview>`_. The
 remainder of this section will focus on the practical aspects of using EESSI
 on the VSC clusters.
@@ -36,11 +36,15 @@ on the VSC clusters.
 EESSI setup
 -----------
 
-Although EESSI is typically installed on all nodes of participating VSC clusters,
-the software modules provided by EESSI are not available by default, and some
-commands need to be run to set up EESSI in your session. Also note that modules
-from EESSI cannot be combined with locally installed modules, so they must not be
-loaded at the same time.
+Although EESSI is typically installed on all nodes of participating VSC
+clusters, the software modules provided by EESSI are not available by default,
+and some commands need to be run to set up EESSI in your session.
+
+.. warning::
+
+   Modules from EESSI should not be loaded together with locally installed
+   software modules, as mixing the two software stacks may lead to incompatible
+   dependencies and unexpected behavior.
 
 .. tab-set::
    :sync-group: vsc-sites
@@ -96,14 +100,26 @@ loaded at the same time.
    .. tab-item:: VUB
       :sync: vub
 
-      Loading an EESSI module automatically makes the locally installed modules
-      unavailable:
+      Loading an EESSI module automatically switches the module environment
+      from the central software stack to the EESSI software stack, hiding the
+      locally installed modules:
 
       .. code-block:: shell
 
          # Load an EESSI module
          module load EESSI/2025.06
 
+   .. tab-item:: Tier-1 sofia
+      :sync: sofia
+
+      Loading an EESSI module automatically switches the module environment
+      from the central software stack to the EESSI software stack, hiding the
+      locally installed modules:
+
+      .. code-block:: shell
+
+         # Load an EESSI module
+         module load EESSI/2025.06
 
 These setup commands need to be executed in each session or job script where
 you want to use EESSI. The version ``EESSI/2025.06`` used here is only an
@@ -126,9 +142,12 @@ with the EESSI software stack instead of locally installed modules. For example:
    -- /cvmfs/software.eessi.io/versions/2025.06/software/linux/x86_64/intel/skylake_avx512/modules/all --
       GROMACS/2025.2-foss-2025a
 
-The path above the listed module indicates this module indeed comes from EESSI.
-Also note how EESSI automatically figured out the most appropriate module based
-on the architecture of the node where these commands are executed.
+The path starting with ``/cvmfs/software.eessi.io`` above the listed
+module indicates that the module is provided by EESSI (as opposed to
+locally installed modules under ``/apps/${VSC_INSTITUTE}``).
+Note that EESSI automatically selects the most appropriate software
+stack for the CPU architecture of the node on which the setup
+commands are executed.
 
 .. _eessi-switch-back:
 
@@ -186,6 +205,11 @@ Switching back to local modules
       To switch back to locally installed modules,
       simply run ``module purge``.
 
+   .. tab-item:: Tier-1 sofia
+      :sync: sofia
+
+      To switch back to locally installed modules,
+      simply run ``module purge``.
 
 .. _eessi-additional-links:
 
