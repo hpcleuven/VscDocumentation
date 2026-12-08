@@ -1,172 +1,262 @@
 # Instances with GPUs
 
-VSC Tier-1 Cloud users can also deploy VMs with different kind of GPUs.
-A full GPU card is connected directly to the VM via PCI passthrough, which
-means that the VM has direct access to its GPU devices and they not shared
-between VMs.
+VSC Tier-1 Cloud users can deploy VMs with different types of NVIDIA
+GPUs. A full GPU card is connected directly to the VM using PCI
+passthrough. This means that the VM has direct access to its GPU devices
+and they are not shared between VMs.
 
-See section [Instance types and flavors](flavors.md#instance-types-and-flavors)
-for more information about the different GPUs available (`GPUv*` flavors).
+See [Instance types and flavors](flavors.md) for more information about
+the available GPU flavors (`GPUv*`).
 
-Nvidia GPUs require the proprietary Nvidia driver to work, here it is explained how to install
-and keep updated Nvidia drivers for each public OS available from VSC Tier-1 Cloud.
+NVIDIA GPUs require the NVIDIA driver to work. This page describes how
+to install and maintain NVIDIA drivers on the supported Linux
+distributions available in VSC Tier-1 Cloud.
 
-## Ubuntu
-* Add graphics drivers ppa repo:
-```shell
-sudo add-apt-repository ppa:graphics-drivers/ppa
-```
+The instructions assume that the VM has Internet access and that Secure
+Boot is disabled.
 
-* Install Ubuntu drivers app:
-```shell
-sudo apt install ubuntu-drivers-common
-```
-     
-* Check available GPUs:
+The recommended installation method uses NVIDIA's open GPU kernel
+modules. These support NVIDIA Turing and newer GPU architectures,
+including the Tesla T4, A2 and L40 GPUs.
 
-```shell
-ubuntu-drivers devices
-```
+The instructions target compute-only (headless) VMs and avoid installing
+unnecessary graphical desktop components.
 
-```console
-== /sys/devices/pci0000:00/0000:00:06.0 ==
-modalias : pci:v000010DEd00001EB8sv000010DEsd000012A2bc03sc02i00
-vendor   : NVIDIA Corporation
-model    : TU104GL [Tesla T4]
-driver   : nvidia-driver-470-server - distro non-free
-driver   : nvidia-driver-515 - distro non-free
-driver   : nvidia-driver-470 - distro non-free
-driver   : nvidia-driver-525-server - distro non-free
-driver   : nvidia-driver-418-server - distro non-free
-driver   : nvidia-driver-510 - distro non-free
-driver   : nvidia-driver-525 - distro non-free recommended
-driver   : nvidia-driver-515-server - distro non-free
-driver   : nvidia-driver-450-server - distro non-free
-driver   : xserver-xorg-video-nouveau - distro free builtin
-```
+## Debian-based distributions (Ubuntu and Debian)
 
-* Install latest Nvidia driver (change `525` with the latest version available in your case):
-```shell
-sudo apt install nvidia-driver-525
-```
+These instructions apply to:
 
-* Reboot your VM.
-* Check Nvidia driver and CUDA are available after the reboot:
-```console
-$ nvidia-smi
-Thu Feb  2 16:47:42 2023
-+-----------------------------------------------------------------------------+
-| NVIDIA-SMI 525.78.01    Driver Version: 525.78.01    CUDA Version: 12.0     |
-|-------------------------------+----------------------+----------------------+
-| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-|                               |                      |               MIG M. |
-|===============================+======================+======================|
-|   0  Tesla T4            Off  | 00000000:00:06.0 Off |                    0 |
-| N/A   45C    P8    16W /  70W |      6MiB / 15360MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-                                                                                
-+-----------------------------------------------------------------------------+
-| Processes:                                                                  |
-|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
-|        ID   ID                                                   Usage      |
-|=============================================================================|
-|    0   N/A  N/A       833      G   /usr/lib/xorg/Xorg                  4MiB |
-+-----------------------------------------------------------------------------+
-```
+-   Ubuntu 22.04, 24.04 and 26.04 LTS
+-   Debian 12 (Bookworm) and Debian 13 (Trixie)
 
+Upgrade your OS packages first:
 
-## Alma Linux/CentOS/Red Hat 8.x
-
-
-* Add epel repo:
-```shell
-sudo dnf install epel-release
-```
-
-* Add Nvidia repo:
-```shell
-sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel8/x86_64/cuda-rhel8.repo
-```
-
-* Install Nvidia driver and cuda:
-```shell
-sudo dnf install nvidia-driver nvidia-driver-cuda nvidia-driver-NVML
-```
-
-* Reboot your VM.
-* Check Nvidia driver and CUDA are available after the reboot:
-```console
-$ nvidia-smi
-Thu Feb  2 15:36:40 2023       
-+-----------------------------------------------------------------------------+
-| NVIDIA-SMI 525.85.12    Driver Version: 525.85.12    CUDA Version: 12.0     |
-|-------------------------------+----------------------+----------------------+
-| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-|                               |                      |               MIG M. |
-|===============================+======================+======================|
-|   0  Tesla T4            Off  | 00000000:00:06.0 Off |                    0 |
-| N/A   63C    P0    31W /  70W |      2MiB / 15360MiB |      8%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-                                                                                
-+-----------------------------------------------------------------------------+
-| Processes:                                                                  |
-|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
-|        ID   ID                                                   Usage      |
-|=============================================================================|
-|  No running processes found                                                 |
-+-----------------------------------------------------------------------------+
-```
-
-
-## Debian 11
-
-* Install required repositories from Debian:
-```shell
-sudo apt install software-properties-common linux-headers-$(uname -r) -y
-sudo add-apt-repository contrib
-sudo add-apt-repository non-free
-sudo apt install dirmngr ca-certificates software-properties-common apt-transport-https dkms curl -y
-```
-
-* Import GPG key from Nvidia repo:
-```shell
-curl -fSsL https://developer.download.nvidia.com/compute/cuda/repos/debian11/x86_64/3bf863cc.pub | sudo gpg --dearmor | sudo tee /usr/share/keyrings/nvidia-drivers.gpg > /dev/null 2>&1
-```
- 
-* Import Nvidia repo:
-```shell
-echo 'deb [signed-by=/usr/share/keyrings/nvidia-drivers.gpg] https://developer.download.nvidia.com/compute/cuda/repos/debian11/x86_64/ /' | sudo tee /etc/apt/sources.list.d/nvidia-drivers.list
+``` bash
 sudo apt update
-sudo apt install nvidia-driver cuda nvidia-smi nvidia-settings -y
+sudo apt upgrade
+```
+Reboot if its necessary (for instance the kernel was upgraded).
+
+### 1. Add the NVIDIA repository
+
+Install the NVIDIA CUDA repository keyring corresponding to your
+distribution.
+
+**Ubuntu 22.04:**
+
+``` bash
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
 ```
 
-* Reboot your VM.
-* Check Nvidia driver and CUDA are available after the reboot:
-```console
-$ nvidia-smi
-Wed Feb  8 16:32:36 2023       
-+-----------------------------------------------------------------------------+
-| NVIDIA-SMI 525.85.12    Driver Version: 525.85.12    CUDA Version: 12.0     |
-|-------------------------------+----------------------+----------------------+
-| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-|                               |                      |               MIG M. |
-|===============================+======================+======================|
-|   0  NVIDIA A2           On   | 00000000:00:06.0 Off |                    0 |
-|  0%   46C    P0    20W /  60W |      0MiB / 15356MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-                                                                               
-+-----------------------------------------------------------------------------+
-| Processes:                                                                  |
-|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
-|        ID   ID                                                   Usage      |
-|=============================================================================|
-|  No running processes found                                                 |
-+-----------------------------------------------------------------------------+
+**Ubuntu 24.04:**
+
+``` bash
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
 ```
 
+**Ubuntu 26.04:**
+
+``` bash
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+```
+
+**Debian 12:**
+
+``` bash
+wget https://developer.download.nvidia.com/compute/cuda/repos/debian12/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+```
+
+**Debian 13:**
+
+``` bash
+wget https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+```
+
+Update the package lists first:
+
+``` bash
+sudo apt update
+```
+
+### 2. Install the required kernel headers
+
+``` bash
+sudo apt install linux-headers-$(uname -r)
+```
+
+### 3. Install the NVIDIA driver
+
+Install the NVIDIA driver and open kernel module DKMS package, for Debian:
+
+``` bash
+sudo apt install nvidia-driver-cuda nvidia-kernel-open-dkms
+```
+
+for Ubuntu:
+
+``` bash
+sudo apt install libnvidia-compute nvidia-dkms-open
+```
+
+
+### 4. Reboot the VM
+
+``` bash
+sudo reboot
+```
+
+And check the installation is done:
+
+``` bash
+sudo nvidia-smi
+```
+
+## Red Hat-based distributions (RHEL, AlmaLinux and Rocky Linux)
+
+These instructions apply to:
+
+-   Red Hat Enterprise Linux 8, 9 and 10
+-   AlmaLinux 8, 9 and 10
+-   Rocky Linux 8, 9 and 10
+
+Upgrade your OS packages first:
+
+``` bash
+sudo dnf update
+```
+Reboot if its necessary (for instance the kernel was upgraded).
+
+### 1. Install the required kernel development packages
+
+For version 8:
+
+``` bash
+sudo dnf install kernel-devel-$(uname -r) kernel-headers
+```
+
+For versions 9 and 10:
+
+``` bash
+sudo dnf install kernel-devel-matched kernel-headers
+```
+
+### 2. Add the NVIDIA repository
+
+Add the NVIDIA CUDA repository corresponding to your distribution
+version.
+
+**RHEL / AlmaLinux / Rocky Linux 8:**
+
+``` bash
+sudo dnf config-manager --add-repo \
+  https://developer.download.nvidia.com/compute/cuda/repos/rhel8/x86_64/cuda-rhel8.repo
+```
+
+**RHEL / AlmaLinux / Rocky Linux 9:**
+
+``` bash
+sudo dnf config-manager --add-repo \
+  https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo
+```
+
+**RHEL / AlmaLinux / Rocky Linux 10:**
+
+``` bash
+sudo dnf config-manager --add-repo \
+  https://developer.download.nvidia.com/compute/cuda/repos/rhel10/x86_64/cuda-rhel10.repo
+```
+
+Refresh the repository metadata:
+
+``` bash
+sudo dnf clean expire-cache
+```
+
+### 3. Enable the NVIDIA open driver module stream
+
+On RHEL, AlmaLinux and Rocky Linux 8 and 9:
+
+``` bash
+sudo dnf module enable nvidia-driver:open-dkms
+```
+
+This step is not required on version 10.
+
+### 4. Install the NVIDIA driver
+
+For compute-only VMs:
+
+``` bash
+sudo dnf install nvidia-driver-cuda kmod-nvidia-open-dkms
+```
+
+### 5. Reboot the VM
+
+``` bash
+sudo reboot
+```
+
+## Verify the NVIDIA driver installation
+
+After rebooting, check that the NVIDIA kernel module is loaded:
+
+``` bash
+lsmod | grep nvidia
+```
+
+Check that the GPU is detected and the driver is working:
+
+``` bash
+nvidia-smi
+```
+
+The output should show the GPU model, driver version, CUDA compatibility
+version and current GPU utilisation.
+
+If `nvidia-smi` cannot communicate with the NVIDIA driver, check the
+kernel module installation and system logs:
+
+``` bash
+sudo journalctl -k -b | grep -i nvidia
+```
+
+## Updating NVIDIA drivers
+
+Keep the NVIDIA driver updated using the distribution's package manager.
+
+For Debian-based distributions:
+
+``` bash
+sudo apt update
+sudo apt upgrade
+```
+
+For Red Hat-based distributions:
+
+``` bash
+sudo dnf update
+```
+
+A reboot is normally required after a driver or kernel update to load
+the updated kernel module.
+
+## CUDA Toolkit
+
+Installing the NVIDIA driver provides the necessary GPU driver and CUDA
+runtime components for GPU workloads. It does not necessarily install
+the full CUDA Toolkit.
+
+If you need to compile CUDA applications or develop software using CUDA,
+install the CUDA Toolkit separately:
+
+[NVIDIA CUDA Installation Guide for
+Linux](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/)
+
+For additional information about NVIDIA driver installation and
+supported operating systems, see the [NVIDIA Driver Installation
+Guide](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/latest/).
