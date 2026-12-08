@@ -4,7 +4,7 @@ STAR-CCM+
 
 .. important::
 
-   The VSC sites do not provide licenses for STAR-CCM+. Research departments can
+   The VSC sites do not provide licenses for STAR-CCM+. Research groups or departments can
    bring their own license to use this software on our HPC clusters.
 
 
