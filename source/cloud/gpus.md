@@ -91,7 +91,7 @@ sudo apt install linux-headers-$(uname -r)
 
 ### 3. Install the NVIDIA driver
 
-Install the NVIDIA driver and open kernel module DKMS package, for Debian:
+Install the NVIDIA driver and the open kernel module DKMS package, for Debian:
 
 ``` bash
 sudo apt install nvidia-driver-cuda nvidia-kernel-open-dkms
