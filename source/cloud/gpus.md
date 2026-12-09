@@ -115,7 +115,14 @@ Check that the GPU is detected and the driver is working:
 ``` bash
 sudo nvidia-smi
 ```
+The output should show the GPU model, driver version, CUDA compatibility
+version and current GPU utilisation.
 
+If `nvidia-smi` cannot communicate with the NVIDIA driver, check the
+kernel module installation and system logs:
+
+``` bash
+sudo journalctl -k -b | grep -i nvidia
 ## Red Hat-based distributions (RHEL, AlmaLinux and Rocky Linux)
 
 These instructions apply to:
