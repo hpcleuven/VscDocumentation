@@ -110,7 +110,7 @@ sudo apt install libnvidia-compute nvidia-dkms-open
 sudo reboot
 ```
 
-And check the installation is done:
+Check that the GPU is detected and the driver is working:
 
 ``` bash
 sudo nvidia-smi
