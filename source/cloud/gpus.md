@@ -35,7 +35,7 @@ Upgrade your OS packages first:
 sudo apt update
 sudo apt upgrade
 ```
-Reboot if its necessary (for instance the kernel was upgraded).
+Reboot if necessary (for instance if the kernel was upgraded).
 
 ### 1. Add the NVIDIA repository
 
