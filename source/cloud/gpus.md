@@ -129,7 +129,7 @@ Upgrade your OS packages first:
 ``` bash
 sudo dnf update
 ```
-Reboot if its necessary (for instance the kernel was upgraded).
+Reboot if necessary (for instance if the kernel was upgraded).
 
 ### 1. Install the required kernel development packages
 
