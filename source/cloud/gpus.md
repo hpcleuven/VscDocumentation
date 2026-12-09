@@ -17,7 +17,7 @@ Boot is disabled.
 
 The recommended installation method uses NVIDIA's open GPU kernel
 modules. These support NVIDIA Turing and newer GPU architectures,
-including the Tesla T4, A2 and L40 GPUs.
+including the Tesla T4, Ampere A2 and Ada Lovelace L40s GPUs.
 
 The instructions target compute-only (headless) VMs and avoid installing
 unnecessary graphical desktop components.
