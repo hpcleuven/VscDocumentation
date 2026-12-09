@@ -123,6 +123,8 @@ kernel module installation and system logs:
 
 ``` bash
 sudo journalctl -k -b | grep -i nvidia
+```
+
 ## Red Hat-based distributions (RHEL, AlmaLinux and Rocky Linux)
 
 These instructions apply to:
