@@ -385,7 +385,7 @@ rst_prolog += """
 """
 # Links to universities Agentic AI policies
 rst_prolog += """
-.. _KU Leuven GenAI Charter: https://www.kuleuven.be/genai
+.. _KU Leuven GenAI policy: https://www.kuleuven.be/genai
 .. _huggingface: https://huggingface.co
 .. _ollama: https://ollama.com
 """
