@@ -18,7 +18,7 @@ user's machine or remotely on the VSC cloud and/or compute environments.
 In the context of using AI tools on HPC ecosystem, this documentation is focused on
 two main types of AI usage:
 
-* coding assistants, and 
+* coding assistants, and
 * agentic AI
 
 .. note::
@@ -47,6 +47,20 @@ Agentic AI
 ----------
 
 AI agents are autonomous systems that can perform tasks on behalf of humans, often by
-interacting with multiple tools and services. 
+interacting with multiple tools and services.
 Agentic AI is a paradigm where AI agents operate autonomously to perform tasks,
 make decisions, and interact with the underlying (HPC) system on behalf of humans.
+
+
+.. _ai_agent_orchestration:
+
+AI agent orchestration
+----------------------
+
+Orchestrating AI agents involves coordinating multiple agents to work together effectively.
+It is crucial to ensure that all agents are harnessed properly, and that each agent operates
+within its designated boundaries and follows the security and operational guidelines set by
+the user.
+Proper orchestration helps prevent conflicts, redundancy, resource contention, and
+unintended actions that could compromise the system's integrity or other users' workflows.
+
