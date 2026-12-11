@@ -8,5 +8,5 @@
    :maxdepth: 2
 
    ai_policies
-   ai_tools
+   ai_concepts
 
