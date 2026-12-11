@@ -84,6 +84,15 @@ Free subscriptions almost certainly imply that processed data may be leaked,
 sold and/or incorporated in future AI models. Be sure to carefully evaluate
 the terms of conditions of any AI tools with respect to data handling.
 
+Finally, also note that (even in the presence of a data protection agreement)
+an AI tool may still suggest certain actions which can lead to data exposure.
+An AI coding assistant may for example propose to ask a certain question to
+a web search engine and that question may itself contain confidential
+information. Such suggestions must therefore not be approved, which means
+that also data protection requires :ref:`staying in the loop
+<ai_human_in_the_loop>`.
+
+
 .. _ai_human_in_the_loop:
 
 Human in the loop
