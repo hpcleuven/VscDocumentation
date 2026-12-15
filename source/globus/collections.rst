@@ -29,7 +29,7 @@ The VSC hosts a number of collections:
 
    * - Name
      - :term:`Collection <Globus Collection>`
-     - :term:`High assurance <High Assurance>`
+     - :term:`High assurance <High Assurance Collection>`
      - :term:`Guest collections <Guest Collection>`
    * - VUB Tier-2
      - `VSC VUB Hydra <https://app.globus.org/file-manager/collections/2d1d4873-a849-4b9c-bd34-2034a2163003/overview>`_
@@ -69,7 +69,7 @@ The VSC hosts a number of collections:
 
    * - Name
      - :term:`Collection <Globus Collection>`
-     - :term:`High assurance <High Assurance>`
+     - :term:`High assurance <High Assurance Collection>`
      - :term:`Guest collections <Guest Collection>`
    * - Tier-1 Hortense
      - `VSC UGent Tier1 projects <https://app.globus.org/file-manager/collections/ce533ba6-0b81-4640-bdc6-f3a6ff2d4b74/overview>`_
@@ -89,7 +89,7 @@ The VSC hosts a number of collections:
 
    * - Name
      - :term:`Collection <Globus Collection>`
-     - :term:`High assurance <High Assurance>`
+     - :term:`High assurance <High Assurance Collection>`
      - :term:`Guest collections <Guest Collection>`
    * - Tier-1 Data: kuleuven_tier1_pilot zone
      - `VSC iRODS irods.hpc.kuleuven.be <https://app.globus.org/file-manager/collections/7b4afc9a-e89d-4a79-bc8e-a2d9b1c53eda/overview>`_
