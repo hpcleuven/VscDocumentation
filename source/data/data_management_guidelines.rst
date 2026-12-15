@@ -151,7 +151,7 @@ Data transfer tools
 -------------------
 There are multiple ways in which you can transfer data to or from HPC storage:
 
-- Globus: either through its :ref:`web <globus-web>` or :ref:`command-line <cli>` interface. Multiple :ref:`managed collections <globus-collections>` exist, including collections for ManGO, Tier-1 Data and KU Leuven network drives. If no managed collection exists (e.g. for a local hard disk), you can still create a :ref:`local endpoint <globus-local-endpoints>`. For more information, please see the :ref:`Globus documentation pages <globus platform>`.
+- Globus: either through its :ref:`web <globus-web>` or :ref:`command-line <cli>` interface. Multiple :ref:`managed collections <globus-collections>` exist, including collections for ManGO, Tier-1 Data and KU Leuven network drives. If no managed collection exists (e.g. for a local hard disk), you can still create a :ref:`personal collection <globus-personal-collections>`. For more information, please see the :ref:`Globus documentation pages <globus platform>`.
 - iCommands/Python iRODS client/ManGO Portal: tools allowing data transfers to and from an iRODS-managed platform (i.e. ManGO and Tier-1 Data). For more information, please see the :ref:`corresponding research data page <clients>`.
 - Classic command-line tools (such as ``rsync`` and ``sftp``) and various GUI applications (see also the :ref:`data transfer page <data transfer>`).
 
