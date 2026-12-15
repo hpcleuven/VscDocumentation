@@ -6,13 +6,13 @@
 Collections
 ===========
 
-With Globus, you might want to access data on various storage and computer systems, for example HPC clusters, laptops, or cloud storage. 
-Directories on those systems can be exposed to Globus as a **collection**.
+With Globus, you might want to access data on various storage and computer systems, for example HPC clusters, laptops, or cloud storage.
+Directories on those systems can be exposed to Globus as a :term:`collection <Globus Collection>`.
 To search and access a collection, you only need its name.
 However, you can only access collections if one of your linked accounts has access to the system.
-For example, the collection exposing KU Leuven's Tier-2 Scratch is only accessible for people with a VSC-account. 
+For example, the collection exposing KU Leuven's Tier-2 Scratch is only accessible for people with a VSC-account.
 
-An **endpoint** is a server that hosts one or multiple collections.
+An :term:`endpoint <Endpoint>` is a server that hosts one or multiple collections.
 
 
 
@@ -28,10 +28,10 @@ The VSC hosts a number of collections:
    :header-rows: 1
 
    * - Name
-     - Collection
-     - High assurance
-     - Guest collections
-   * - VUB Tier-2 
+     - :term:`Collection <Globus Collection>`
+     - :term:`High assurance <High Assurance>`
+     - :term:`Guest collections <Guest Collection>`
+   * - VUB Tier-2
      - `VSC VUB Hydra <https://app.globus.org/file-manager/collections/2d1d4873-a849-4b9c-bd34-2034a2163003/overview>`_
      - No
      - Yes
@@ -55,7 +55,7 @@ The VSC hosts a number of collections:
      - `VSC KU Leuven tier2 /gpfs1/project <https://app.globus.org/file-manager/collections/49da2af5-d757-4998-8dc1-b5cecb91893d/overview>`_
      - No
      - Yes
-   * - KU Leuven Tier-2 (user directories)  
+   * - KU Leuven Tier-2 (user directories)
      - `VSC KU Leuven user directories <https://app.globus.org/file-manager/collections/b4ad28e2-d444-485f-97c5-ca5f6e0d3a2b/overview>`_
      - No
      - No
@@ -68,9 +68,9 @@ The VSC hosts a number of collections:
    :header-rows: 1
 
    * - Name
-     - Collection
-     - High assurance
-     - Guest collections
+     - :term:`Collection <Globus Collection>`
+     - :term:`High assurance <High Assurance>`
+     - :term:`Guest collections <Guest Collection>`
    * - Tier-1 Hortense
      - `VSC UGent Tier1 projects <https://app.globus.org/file-manager/collections/ce533ba6-0b81-4640-bdc6-f3a6ff2d4b74/overview>`_
      - No
@@ -88,9 +88,9 @@ The VSC hosts a number of collections:
    :header-rows: 1
 
    * - Name
-     - Collection
-     - High assurance
-     - Guest collections
+     - :term:`Collection <Globus Collection>`
+     - :term:`High assurance <High Assurance>`
+     - :term:`Guest collections <Guest Collection>`
    * - Tier-1 Data: kuleuven_tier1_pilot zone
      - `VSC iRODS irods.hpc.kuleuven.be <https://app.globus.org/file-manager/collections/7b4afc9a-e89d-4a79-bc8e-a2d9b1c53eda/overview>`_
      - No
@@ -108,29 +108,29 @@ The VSC hosts a number of collections:
 
 
 
- 
 
 
 
-.. _globus-local-endpoints:
 
-Local endpoints
-------------------
+.. _globus-personal-collections:
+
+Personal collections (Globus Connect Personal)
+----------------------------------------------
 
 
-Users can create and manage endpoints on their personal computers via `Globus Connect Personal`_. Globus Connect Personal is available for all major operating systems. Download the software and follow the installation instructions. During the setup process you will be asked to set the local endpoint. Each endpoint has a unique ID. Those ones created or managed by you are associated with your Globus account.
+Users can create and manage personal collections on their computers via :term:`Globus Connect Personal <Globus Connect>`. Globus Connect Personal is available for all major operating systems. Download the software and follow the installation instructions in the `Globus documentation <https://docs.globus.org/globus-connect-personal/install/>`__. During the setup process you will be asked to log in to Globus and give your personal collection a name. Each collection has a unique ID. Those created or managed by you are associated with your Globus account.
 
-To access and manage your local endpoints:
+To access and manage your personal collections:
 
-- Start the **Globus Connect Personal** applet.
+- Start the **Globus Connect Personal** applet and keep it running.
 
-- From a browser log into Globus and in the File Manager navigate to :bgrnd1:`Endpoints`. Then select the :bgrnd1:`Administered by you` tab.
+- From a browser log into Globus and navigate to :bgrnd1:`Collections` in the menu on the left. Then select the :bgrnd1:`Administered By You` tab.
 
-- To change the attributes of an endpoint click on its name. You can adjust a variety of settings like private or public, endpoint name, contact info, and encryption.
+- To change the attributes of a collection click on its name. You can adjust a variety of settings like private or public, display name, contact info, and encryption.
 
-.. figure:: local_endpoints/endpoints1.png
+.. figure:: personal_collections/endpoints1.png
 
-.. warning:: Users should use caution and carefully select the privacy permissions and attributes when creating endpoints on their personal computers.
+.. warning:: Users should use caution and carefully select the privacy permissions and attributes when creating collections on their personal computers.
 
 
 
@@ -138,11 +138,12 @@ To access and manage your local endpoints:
 Creating a managed endpoint
 ---------------------------
 
-The five Flemish universities have a `High Assurance subscription <https://www.globus.org/subscriptions>`_ for Globus, which allows the creation of extra managed endpoints. 
+The five Flemish universities have a `High Assurance subscription <https://www.globus.org/subscriptions>`_ for Globus, which allows the creation of extra managed endpoints.
 
-VSC users and researchers from those universities can create their own managed endpoint under this subscription.  
+VSC users and researchers from those universities can create their own managed endpoint under this subscription.
+Unlike a personal collection, a managed endpoint runs Globus Connect Server on a server or cluster, and can host one or more collections.
 
-You can find the technical prerequisites `here <https://docs.globus.org/globus-connect-server/v5.4/#globus_connect_server_prerequisites>`_.
+You can find the technical prerequisites in the `Globus Connect Server documentation <https://docs.globus.org/globus-connect-server/v5.4/#globus_connect_server_prerequisites>`_.
 
-If you want create your own managed endpoint, please mail to data@vscentrum.be. 
+If you want to create your own managed endpoint, please mail to data@vscentrum.be.
 

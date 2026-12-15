@@ -6,8 +6,8 @@
 Sharing data
 ============
 
-Globus allows you to share data with others, even if they do not have access to the same endpoints. 
-To share data with others, you need to create a **shared collection**, which is a shared folder on an existing collection.
+Globus allows you to share data with others, even if they do not have access to the same :term:`endpoints <Endpoint>`. 
+To share data with others, you need to create a :term:`guest collection <Guest Collection>`, which is a shared folder on an existing :term:`collection <Globus Collection>`.
 You can then give individual users, groups or even the whole world access to the data in that folder. 
 
 Data sharing policy
