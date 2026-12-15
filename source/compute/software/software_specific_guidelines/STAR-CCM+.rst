@@ -4,8 +4,9 @@ STAR-CCM+
 
 .. important::
 
-   The VSC sites do not provide licenses for STAR-CCM+. Research departments can
-   bring their own license to use this software on our HPC clusters.
+   STAR-CCM+ is proprietary commercial software developed by Siemens.
+   VSC sites **do not provide licenses** for it. Research groups or
+   departments can bring their own license to use this software on our HPC clusters.
 
 
 STAR-CCM+ bundles all its dependencies and does not need any additional
@@ -18,11 +19,14 @@ default settings.
 
 The following is an example job script to run STAR-CCM+ simulations in parallel
 and in *batch* mode, which is a non-interactive mode of operation specially
-suited for jobs on the HPC. All you need for this job is a *sim* file, which can
-be prepared on your own computer and then
-:doc:`uploaded to the cluster <../../../data/transfer>`. STAR-CCM+ in batch mode
-has multiple options, the option ``-batch run,mesh`` runs the simulation and
-generates a new *sim* file with the resulting mesh of the system.
+suited for jobs on the HPC. All you need for this job is a *.sim* file. 
+A *.sim* file is a native STAR-CCM+ file containing the simulation setup. 
+It can be created using STAR-CCM+ in an Open OnDemand Desktop session on the HPC.
+Alternatively, you can also prepare it on your own compute and then
+:doc:`uploaded to the cluster <../../../data/transfer>`. 
+STAR-CCM+ in batch mode has multiple options, the option ``-batch run,mesh`` runs
+the simulation and generates a new *.sim* file with the resulting mesh of the
+system.
 
 .. code-block::
    :caption: Example job script to run STAR-CCM+ in parallel batch mode

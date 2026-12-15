@@ -9,4 +9,4 @@ Software-specific guidelines
    matlab
    R
    VASP
-   STAR-CCM
+   STAR-CCM+
