@@ -7,7 +7,7 @@ Collections
 ===========
 
 With Globus, you might want to access data on various storage and computer systems, for example HPC clusters, laptops, or cloud storage.
-Directories on those systems can be exposed to Globus as a :term:`collection <Globus Collection>`.
+A directory on those systems can be exposed to Globus as a :term:`collection <Globus Collection>`.
 To search and access a collection, you only need its name.
 However, you can only access collections if one of your linked accounts has access to the system.
 For example, the collection exposing KU Leuven's Tier-2 Scratch is only accessible for people with a VSC-account.
