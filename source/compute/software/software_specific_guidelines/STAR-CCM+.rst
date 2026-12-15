@@ -4,9 +4,14 @@ STAR-CCM+
 
 .. important::
 
+<<<<<<< HEAD:source/compute/software/software_specific_guidelines/STAR-CCM+.rst
    STAR-CCM+ is proprietary commercial software developed by Siemens.
    VSC sites **do not provide licenses** for it. Research groups or
    departments can bring their own license to use this software on our HPC clusters.
+=======
+   The VSC sites do not provide licenses for STAR-CCM+. Research groups or departments can
+   bring their own license to use this software on our HPC clusters.
+>>>>>>> d5855be75afb08ebf7e8ebdbcfb593fa41a57a8c:source/compute/software/software_specific_guidelines/STAR-CCM.rst
 
 
 STAR-CCM+ bundles all its dependencies and does not need any additional
