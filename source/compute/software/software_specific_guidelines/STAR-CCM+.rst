@@ -17,12 +17,16 @@ InfiniBand interconnect. Network communication is automatically handled by the
 OpenMPI backend bundled in STAR-CCM+, which works well on our HPC clusters with
 default settings.
 
+Users with a Siemens Support Center account and the appropriate access permissions
+can consult the official
+`STAR-CCM+ documentation <https://support.sw.siemens.com/en-US/product/226870983>`_.
+
 The following is an example job script to run STAR-CCM+ simulations in parallel
 and in *batch* mode, which is a non-interactive mode of operation specially
 suited for jobs on the HPC. All you need for this job is a *.sim* file. 
 A *.sim* file is a native STAR-CCM+ file containing the simulation setup. 
 It can be created using STAR-CCM+ in an Open OnDemand Desktop session on the HPC.
-Alternatively, you can also prepare it on your own compute and then
+Alternatively, you can also prepare it on your own computer and then
 :doc:`uploaded to the cluster <../../../data/transfer>`. 
 STAR-CCM+ in batch mode has multiple options, the option ``-batch run,mesh`` runs
 the simulation and generates a new *.sim* file with the resulting mesh of the
