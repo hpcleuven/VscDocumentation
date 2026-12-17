@@ -1,7 +1,7 @@
 .. role:: raw-html(raw)
     :format: html
 
-.. _Upcoming changes in Q1 2027:
+.. _Upcoming changes Q1 2027:
 
 ###########################
 Upcoming changes in Q1 2027
@@ -9,16 +9,169 @@ Upcoming changes in Q1 2027
 
 Prepare yourself!
 
-**************************
 Decommissioning of Leibniz
-**************************
+==========================
 
-The Leibniz cluster was installed in the spring of 2017, and it has 
-The Leibniz cluster was installed in the spring of 2017. It is a NEC system consisting of 152 compute nodes with dual 14-core Intel E5-2680v4 Broadwell generation CPUs connected through an EDR InfiniBand network, 144 of these nodes having 128 GB RAM and the other 8 nodes having 256 GB RAM. Leibniz also contains a node for visualization and 2 GPU nodes with two NVIDIA Tesla P100 GPU compute cards. All nodes are connected using an InfiniBand EDR network.
+The :ref:`Leibniz<Leibniz hardware>` cluster was installed in the spring of 2017,
+and it has been in operation ever since. Over the year, it has proved to be a
+valuable research resource, supporting numerous researchers in their scientific work.
+But now, after nearly ten year of service, it is time to *say goodbye to Leibniz*. 
 
-Say goodbye to Leibniz!
+Effective **11 January 2027** (week 2), Leibniz will be decommissioned and removed
+to make space for the :ref:`installation of Stibitz<stibitz_installation>`. 
 
-***********************
+- The ``broadwell`` partition and its regular compute nodes will be removed.
+
+- The ``broadwell_256`` partition will remain in operation.
+
+- The two Pascal GPU nodes from the ``pascal_gpu`` partition will also remain
+  in operation (for the time being). However, note that the hardware is
+  no longer supported by the vendor, and that they are not supported
+  by the newest ``CUDA`` software, so it will not have access to
+  the GPU-enabled software modules from the ``2026.1`` toolchain.
+
+The generic login name ``login.hpc.uantwerpen.be`` will change and point
+to the login nodes of :ref:`Vaughan<Vaughan hardware>`
+(thus making Vaughan the default UAntwerp cluster).
+
+Relocation of Breniac
+---------------------
+
+The nodes belonging to the :ref:`Breniac<Breniac hardware>` cluster will also need
+to be relocated. The move is scheduled for the first week of January 2027.
+
+Starting **4 January 2027** (week 1), the ``skylake`` partition will be unavailable
+until the nodes have been relocated and brought back into operation.
+We expect the disruption to last no longer than one week.
+
+Cluster room preparations
+-------------------------
+
+Following the removal of Leibniz and the relocation of Vaughan, some modifications 
+to the electrical and cooling infrastructure in the cluster room will be necessary.
+These works are scheduled to start on **18 January 2027** (week 3).
+
+No downtime is currently planned in connection with these activities.
+Should a service interruption prove necessary, details will be communicated here.
+
+.. _stibitz_installation:
+
 Installation of Stibitz
-***********************
+=======================
 
+Once all preparatory work has been completed, new racks and computing hardware
+will be moved into the cluster room, and the installation can begin.
+Installation is scheduled to start on **25 January 2027** (week 4).
+The process, including hardware installation, configuration and commissioning,
+is expected to take several weeks.
+
+Supplied and installed by NEC, we are pleased to introduce our
+**new HPC cluster: Stibitz!**
+
+The Stibitz cluster will consist of the following components:
+
+- 24 CPU compute nodes 
+
+  - 2x 72-core Intel Xeon 6 6960P (Granite Rapids) @ 2.7 GHz and 384 GB memory
+
+- 1 high-end GPU node
+
+  - 8x NIDIA DGX B200 (Blackwell) and 180 GB HBM3e per GPU
+  - 2x 56-core Intel Xeon 8570 @ 2.1 GHz and 2 TB memory
+  - 2x 1.9 TB M.2 NVMe and 8x 3.84 TB U.2 NVMe
+
+- 3 login / portal nodes
+
+  - 2x 72-core Intel Xeon 6 6960P @ 2.7 GHz and 786 GB memory
+  - 2x 1.92 TB U.2 NVMe
+
+- 1 visualization node
+
+  - 2x NVIDIA RTX Pro 4500 (Blackwell)
+  - 2x 72-core Intel Xeon 6 6960P @ 2.7 GHz and 1.5 TB memory
+  - 2x 1.92 TB U.2 NVMe
+
+- 3 management nodes
+
+- fast network topology
+
+  - NDR200 (Infiniband) @ 200 Gb/s for node interconnect
+  - Gigabit Ethernet @ 25 Gb/s for management and campus network
+
+The new cluster is named in honour of George Stibitz (1904–1995),
+an American mathematician and pioneer of digital computing.
+His work on programmable computers and remote computation
+helped shape the evolution of computing systems, paving the way
+for today's interconnected high-performance computing environments,
+where complex workloads are coordinated and executed
+across many computing resources.
+
+New storage system
+------------------
+
+Alongside the arrival of Stibitz, we will also introduce a **new storage system**,
+consisting of:
+
+- LxFS-z storage appliance with 2 storage server nodes
+
+  - Luste parallel file system
+  - 30 TB for home and apps (12x 3.86 TB dual-ported NVMe)
+  - 300 TB for data and 1.5 PB for scratch (3 storage expansions with 66x 22 TB SAS)
+
+The new storage system will replace the existing storage system.
+Once it becomes available, we will communicate a migration procedure
+to help users transfer their data to the new storage environment.
+
+Upgrade to Rocky Linux 10
+=========================
+
+The new cluster will run the latest available version of **Rocky Linux 10**.
+
+To ensure consistency accross our HPC clusters, the existing clusters will also be upgraded.
+The migration timeline is planned from January 'till (end of) March 2027.
+
+Changes include:
+
+- latest available version: **Rocky Linux 10.3** (Red Quartz)
+- new versions of kernel packages, drivers, and system installed user packages
+- update of Slurm to version **26.11** and of PMIx to version **6** (TBD)
+- only toolchain versions **2025a** and above will be available
+
+*Users will need to:*
+
+- *start using modules from 2025a or above*
+- *recompile their code and/or recreate their (virtual) environments*
+- *check that their code still runs (including performance tests)*
+- *update job scripts (if needed)*
+
+We have rebuilt almost all software modules from 2025 and above. Where possible,
+we have also included newer versions of software that were previously available
+only in 2023a or earlier, but for which no updated version was included in 2025a or above.
+If you rely on a particular module that is missing but you would like to continue using it,
+please let us know (see below).
+
+Please note that, going forward, only requests for software that can be installed
+using toolchains 2025a or above will be considered. In addition, compatibility
+with Rocky Linux 10 is a strict requirement.
+
+Free test reservation
+---------------------
+
+To help you prepare for the transition to Rocky Linux 10 (and the accompanying changes),
+and to make sure that you can adapt and test your code, we encourage all users to start
+testing the new environment.
+
+For this purpose, we have created a reservation named **rocky10** which includes
+some Vaughan compute nodes that have already been upgrade to Rocky Linux 10
+(thought still running Slurm 25.05).
+
+| Users can submit jobs to this reservation by using ``sbatch --reservation=rocky10``.
+| Note that this can also be used with ``srun`` and/or ``salloc`` to start an interactive job.
+
+Dedicated Rocky Linux 10 login node???
+
+
+Migration to SSH certificates
+=============================
+
+We will change to using certificates.
