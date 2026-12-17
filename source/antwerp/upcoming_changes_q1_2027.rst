@@ -162,6 +162,12 @@ The new storage system will replace the existing storage system.
 Once it becomes available, we will communicate a migration procedure
 to help users transfer their data to the new storage environment.
 
+Anyother upcoming storage change is the user home and data directories on the VSC clusters.
+``$VSC_DATA`` **and** ``$VSC_HOME`` **from other sites/clusters will no longer be mounted** at CalcUA. 
+(i.e. you will no longer find ``/data/gent``, ``/user/brussel`` or similar on the CalcUA clusters)
+This is a VSC-wide descision, which is already active on :ref:`tier-1 sofia <sofia cluster>`, and other sites will follow soon.
+Users can transfer data between VSC sites with :ref:`Globus<globus platform>`.
+
 .. _upgrade_rocky10:
 
 Upgrade to Rocky Linux 10
