@@ -6,6 +6,7 @@ Software-specific guidelines
 .. toctree::
    :maxdepth: 1
 
+   Fluent
    matlab
    R
    VASP
