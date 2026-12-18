@@ -11,9 +11,6 @@ Upcoming changes in Q1 2027
 Beginning 2027 brings exciting changes to CalcUA! In this page we introduce all of them. Please prepare yourself ahead of time.
 
 
-Overview
---------
-
 In short, this is what you can expect in 2027:
 
 +--------------------+------------------------------+---------------------------------------------------------+
@@ -23,7 +20,7 @@ In short, this is what you can expect in 2027:
 +--------------------+------------------------------+---------------------------------------------------------+
 | W2: Jan 11         |:ref:`decommissioning_leibniz`| Leibniz no longer available                             |
 +--------------------+------------------------------+---------------------------------------------------------+
-| W3: Jan 18         | :ref:`cluster_preparations`  | No downtime expected                                    |
+| W3: Jan 18         | :ref:`cluster_preparations`  | **Downtime until Jan 20**                               |
 +--------------------+------------------------------+---------------------------------------------------------+
 | W4: Jan 25         | :ref:`stibitz_installation`  | Possible downtimes                                      |
 +--------------------+------------------------------+---------------------------------------------------------+
@@ -162,12 +159,6 @@ The new storage system will replace the existing storage system.
 Once it becomes available, we will communicate a migration procedure
 to help users transfer their data to the new storage environment.
 
-Anyother upcoming storage change is the user home and data directories on the VSC clusters.
-``$VSC_DATA`` **and** ``$VSC_HOME`` **from other sites/clusters will no longer be mounted** at CalcUA. 
-(i.e. you will no longer find ``/data/gent``, ``/user/brussel`` or similar on the CalcUA clusters)
-This is a VSC-wide descision, which is already active on :ref:`tier-1 sofia <sofia cluster>`, and other sites will follow soon.
-Users can transfer data between VSC sites with :ref:`Globus<globus platform>`.
-
 .. _upgrade_rocky10:
 
 Upgrade to Rocky Linux 10
@@ -218,11 +209,30 @@ some Vaughan compute nodes that have already been upgrade to Rocky Linux 10
 | Users can submit jobs to this reservation by using ``sbatch --reservation=rocky10``.
 | Note that this can also be used with ``srun`` and/or ``salloc`` to start an interactive job.
 
-Dedicated Rocky Linux 10 login node???
+There is not yet a dedicated Rocky Linux 10 login node. To test or compile code for Rocky 
+Linux 10, you should start an interactive session on a compute node.
+
+VSC-wide changes
+================
+
+Due to NIS2 regulations, several changes to the VSC policies will be made. 
 
 .. _ssh_certificates: 
 
 Migration to SSH certificates
-=============================
+-----------------------------
 
 We will change to using certificates.
+As MFA becomes mandatory for access to VSC infrastructure, SSH certificates will replace the private/public SSH key pairs.
+
+Users that
+For users that only use the Open OnDemand web interface there will be no changes.
+
+##CERT --> 2 commandos
+--> link naar docs
+ssh -A vsc21234@firewall.vscentrum.be
+
+login context vsc , dan cert aanvragen, ...
+
+VSC_HOME and VSC_DATA storages
+------------------------------

@@ -105,7 +105,6 @@ The storage is organised according to the :ref:`VSC storage guidelines<data loca
    :hidden:
    :maxdepth: 1
 
-   upcoming_changes_q1_2027  
    tier2_hardware/vaughan_hardware
    tier2_hardware/leibniz_hardware
    tier2_hardware/breniac_hardware
