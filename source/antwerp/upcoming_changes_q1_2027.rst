@@ -1,7 +1,7 @@
 .. role:: raw-html(raw)
     :format: html
 
-.. _Upcoming changes Q1 2027:
+.. _upcoming_changes_q1_2027:
 
 ###########################
 Upcoming changes in Q1 2027
