@@ -20,7 +20,7 @@ In short, this is what you can expect in 2027:
 +--------------------+------------------------------+---------------------------------------------------------+
 | W2: Jan 11         |:ref:`decommissioning_leibniz`| Leibniz no longer available                             |
 +--------------------+------------------------------+---------------------------------------------------------+
-| W3: Jan 18         | :ref:`cluster_preparations`  | **Downtime until Jan 20**                               |
+| W3: Jan 18         | :ref:`cluster_preparations`  | Downtime until Jan 20                                   |
 +--------------------+------------------------------+---------------------------------------------------------+
 | W4: Jan 25         | :ref:`stibitz_installation`  | Possible downtimes                                      |
 +--------------------+------------------------------+---------------------------------------------------------+
@@ -222,17 +222,32 @@ Due to NIS2 regulations, several changes to the VSC policies will be made.
 Migration to SSH certificates
 -----------------------------
 
-We will change to using certificates.
-As MFA becomes mandatory for access to VSC infrastructure, SSH certificates will replace the private/public SSH key pairs.
+As :ref:`MFA<mfa_login>` becomes mandatory for access to VSC infrastructure, SSH certificates will replace the private/public SSH key pairs.
+Users that connect to the cluster using SSH keys will have to switch to SSH certificates instead.
 
-Users that
-For users that only use the Open OnDemand web interface there will be no changes.
+Summarized, there are 2 ways of :ref:`mfa-with-ssh-agent`:
 
-##CERT --> 2 commandos
---> link naar docs
-ssh -A vsc21234@firewall.vscentrum.be
+- :ref:`Firewall-based certificate<firewall-based-certificate>`
 
-login context vsc , dan cert aanvragen, ...
+  .. code-block:: bash
+
+     ssh -A vsc21234@firewall.vscentrum.be
+
+- :ref:`Smallstep certificate<smallstep-certificate>` - giving you the option for automation
+
+  .. code-block:: bash
+
+     step ssh login --context VSC
+
+For users that exclusively use the Open OnDemand web interface, nothing changes.
+
 
 VSC_HOME and VSC_DATA storages
 ------------------------------
+
+There will no longer be ``$VSC_HOME`` and ``$VSC_DATA`` directories that users can access from *every* VSC cluster. 
+Instead, the accessible storage on a cluster will be what is local to that site.
+Users can still transfer data between VSC sites with ease, using :ref:`Globus<globus platform>`.
+
+This policy is already in place at :ref:`tier-1 sofia <sofia cluster>` 
+and by the end of March you will no longer find ``/data/gent``, ``/user/brussel`` or similar on the CalcUA clusters
