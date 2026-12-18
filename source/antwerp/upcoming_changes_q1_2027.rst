@@ -7,7 +7,41 @@
 Upcoming changes in Q1 2027
 ###########################
 
-Prepare yourself!
+
+Beginning 2027 brings exciting changes to CalcUA! In this page we introduce all of them. Please prepare yourself ahead of time.
+
+
+Overview
+--------
+
+In short, this is what you can expect in 2027:
+
++--------------------+------------------------------+---------------------------------------------------------+
+|Expected start date | Phase                        | User impact                                             |
++====================+==============================+=========================================================+
+| W1: Jan 4          | :ref:`relocation_breniac`    | Breniac unavailable until jan 11                        |
++--------------------+------------------------------+---------------------------------------------------------+
+| W2: Jan 11         |:ref:`decommissioning_leibniz`| Leibniz no longer available                             |
++--------------------+------------------------------+---------------------------------------------------------+
+| W3: Jan 18         | :ref:`cluster_preparations`  | No downtime expected                                    |
++--------------------+------------------------------+---------------------------------------------------------+
+| W4: Jan 25         | :ref:`stibitz_installation`  | Possible downtimes                                      |
++--------------------+------------------------------+---------------------------------------------------------+
+| W4: Jan 25         | :ref:`new_storage`           | Users need to follow the data migration procedure |br|  |
+|                    |                              | > *will be communicated*                                |
++--------------------+------------------------------+---------------------------------------------------------+
+| TBD                | :ref:`ssh_certificates`      | Users need to switch to SSH certificates as             |
+|                    |                              | SSH keys will no longer work                            |
++--------------------+------------------------------+---------------------------------------------------------+
+| TBD                | :ref:`upgrade_rocky10`       | Users need to test (and recompile) their software |br|  |
+|                    |                              | > :ref:`test_reservation` on Vaughan                    |
++--------------------+------------------------------+---------------------------------------------------------+
+| End March          | All upgrades finished        | Happy computing                                         |
++--------------------+------------------------------+---------------------------------------------------------+
+
+*Note that the dates in this table are subject to change and information will be updated as we know more.*
+
+.. _decommissioning_leibniz:
 
 Decommissioning of Leibniz
 ==========================
@@ -34,6 +68,8 @@ The generic login name ``login.hpc.uantwerpen.be`` will change and point
 to the login nodes of :ref:`Vaughan<Vaughan hardware>`
 (thus making Vaughan the default UAntwerp cluster).
 
+.. _relocation_breniac:
+
 Relocation of Breniac
 ---------------------
 
@@ -44,6 +80,8 @@ Starting **4 January 2027** (week 1), the ``skylake`` partition will be unavaila
 until the nodes have been relocated and brought back into operation.
 We expect the disruption to last no longer than one week.
 
+.. _cluster_preparations:
+
 Cluster room preparations
 -------------------------
 
@@ -52,7 +90,7 @@ to the electrical and cooling infrastructure in the cluster room will be necessa
 These works are scheduled to start on **18 January 2027** (week 3).
 
 No downtime is currently planned in connection with these activities.
-Should a service interruption prove necessary, details will be communicated here.
+Should a service interruption prove necessary, details will be communicated.
 
 .. _stibitz_installation:
 
@@ -106,6 +144,8 @@ for today's interconnected high-performance computing environments,
 where complex workloads are coordinated and executed
 across many computing resources.
 
+.. _new_storage:
+
 New storage system
 ------------------
 
@@ -121,6 +161,14 @@ consisting of:
 The new storage system will replace the existing storage system.
 Once it becomes available, we will communicate a migration procedure
 to help users transfer their data to the new storage environment.
+
+Anyother upcoming storage change is the user home and data directories on the VSC clusters.
+``$VSC_DATA`` **and** ``$VSC_HOME`` **from other sites/clusters will no longer be mounted** at CalcUA. 
+(i.e. you will no longer find ``/data/gent``, ``/user/brussel`` or similar on the CalcUA clusters)
+This is a VSC-wide descision, which is already active on :ref:`tier-1 sofia <sofia cluster>`, and other sites will follow soon.
+Users can transfer data between VSC sites with :ref:`Globus<globus platform>`.
+
+.. _upgrade_rocky10:
 
 Upgrade to Rocky Linux 10
 =========================
@@ -154,6 +202,8 @@ Please note that, going forward, only requests for software that can be installe
 using toolchains 2025a or above will be considered. In addition, compatibility
 with Rocky Linux 10 is a strict requirement.
 
+.. _test_reservation:
+
 Free test reservation
 ---------------------
 
@@ -170,6 +220,7 @@ some Vaughan compute nodes that have already been upgrade to Rocky Linux 10
 
 Dedicated Rocky Linux 10 login node???
 
+.. _ssh_certificates: 
 
 Migration to SSH certificates
 =============================
