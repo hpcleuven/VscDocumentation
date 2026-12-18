@@ -4,6 +4,15 @@
 UAntwerp Tier-2 Clusters
 ########################
 
+.. grid:: 2
+    :gutter: 1 
+
+    .. grid-item-card:: Upcoming changes in Q1 2027
+       :columns: 12 12 12 12 
+       :link: upcoming_changes_q1_2027
+       :link-type: ref
+       :text-align: center
+
 ********************
 Login infrastructure
 ********************
@@ -104,3 +113,4 @@ The storage is organised according to the :ref:`VSC storage guidelines<data loca
    uantwerp_slurm_specifics
    uantwerp_software
    remote_visualization_uantwerp
+   upcoming_changes_q1_2027
