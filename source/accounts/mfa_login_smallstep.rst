@@ -23,17 +23,17 @@ This is one of the two ways to obtain an SSH certificate described in
       .. tab-item:: Windows
          :sync: win
 
-         Install ``step-ca.exe`` and ``step.exe`` using Winget.
+         Install ``step.exe`` using Winget.
          Using Windows PowerShell or Command Prompt:
 
          .. code-block:: PowerShell
 
-            winget install Smallstep.step-ca
+            winget install Smallstep.step
 
       .. tab-item:: macOS
          :sync: mac
 
-         Install ``step-ca`` and ``step`` using homebrew.
+         Install ``step`` using homebrew.
          In the terminal:
 
          .. code-block:: bash
@@ -43,7 +43,7 @@ This is one of the two ways to obtain an SSH certificate described in
       .. tab-item:: Linux
          :sync: lin
 
-         Install the ``step-cli`` and ``step-ca`` packages. Instructions
+         Install the ``step-cli`` package. Instructions
          for specific Linux distributions can be found on the `Smallstep
          installation`_ documentation page.
 
