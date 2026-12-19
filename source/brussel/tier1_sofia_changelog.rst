@@ -4,12 +4,20 @@
 Tier-1 sofia changelog
 ######################
 
+2026-12-18
+----------
+* Roll-out of core system upgrades to all compute, login and non-compute nodes.
+  This update includes Linux kernel version 5.14.0-741.37.1.el9_9.0.1.x86_64,
+  GPFS storage driver version 5.2.3-11, DOCA-OFED network driver version 3.6.1
+  and NVIDIA GPU driver version 620.70.10.
+
 2026-12-02
 ----------
 * Roll-out of core system upgrades to all compute and login nodes. This
   update includes Linux kernel version 5.14.0-741.29.1.el9_9.x86_64, GPFS
   storage driver version 5.2.3.10, DOCA-OFED network driver version 3.6.0 and
   NVIDIA GPU driver version 620.70.10.
+* Slurm upgraded to version 25.11.9
 * Increased the local cache size and file limit of the GPFS scratch storage on
   all compute nodes and login nodes.
 * Improved the redundancy and reliability of the virtualization platform on the
