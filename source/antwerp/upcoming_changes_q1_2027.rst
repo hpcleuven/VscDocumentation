@@ -278,7 +278,7 @@ the private/public SSH key pairs.
 *Users that connect to the cluster using SSH keys will have to
 switch to SSH certificates instead.*
 
-Summarized, there are 2 ways to :ref:`obtain an SSH certificate
+Summarized, there are currently 2 ways to :ref:`obtain an SSH certificate
 <mfa-with-ssh-agent>`:
 
 - :ref:`Firewall-based certificate<firewall-based-certificate>`
