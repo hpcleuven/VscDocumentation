@@ -47,27 +47,27 @@ the performance and portability requirements of your code:
 
 - Architecture-specific optimization (best performance):
 
-Compile on a compute node in the partition where you intend to run your
-jobs, using a compilation option such as ``-march=native``. This allows
-the compiler to take advantage of the CPU features available on that node.
-The resulting binaries may not run on nodes with different CPU
-microarchitectures. We recommend organizing your software installations
-by CPU architecture and operating system using the environment variables
-``$VSC_ARCH_LOCAL`` and ``$VSC_OS_LOCAL``.
+  Compile on a compute node in the partition where you intend to run your
+  jobs, using a compilation option such as ``-march=native``. This allows
+  the compiler to take advantage of the CPU features available on that node.
+  The resulting binaries may not run on nodes with different CPU
+  microarchitectures. We recommend organizing your software installations
+  by CPU architecture and operating system using the environment variables
+  ``$VSC_ARCH_LOCAL`` and ``$VSC_OS_LOCAL``.
 
 - Compatibility across architectures (best portability):
 
-If your software needs to run on nodes with different CPU microarchitectures,
-select a compilation target supported by all intended execution nodes.
-For x86-64 processors, compilation options such as ``-march=x86-64-v2``,
-``-march=x86-64-v3`` and ``-march=x86-64-v4`` target different levels
-of CPU features (see the 
-`GCC documentation <https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html>`__
-for more information). Consult the hardware documentation of the target
-clusters before selecting a compilation target. Note that greater
-compatibility may come at the expense of performance.
-The available compilation options may vary depending on the compiler and its
-version. Consult the corresponding compiler documentation for more information.
+  If your software needs to run on nodes with different CPU microarchitectures,
+  select a compilation target supported by all intended execution nodes.
+  For x86-64 processors, compilation options such as ``-march=x86-64-v2``,
+  ``-march=x86-64-v3`` and ``-march=x86-64-v4`` target different levels
+  of CPU features (see the 
+  `GCC documentation <https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html>`__
+  for more information). Consult the hardware documentation of the target
+  clusters before selecting a compilation target. Note that greater
+  compatibility may come at the expense of performance.
+  The available compilation options may vary depending on the compiler and its
+  version. Consult the corresponding compiler documentation for more information.
 
 Read the documentation
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -111,6 +111,10 @@ For example:
    export PATH=/path/to/software/bin:$PATH
 
 You can verify which executable is being used with ``which <command>``.
+When running your compiled software, you may also need to load the same
+compiler, MPI and dependency modules used during compilation. Adding the
+executable to your PATH alone may not be sufficient if the software depends on
+shared libraries provided by these modules.
 
 Build systems
 -------------
@@ -244,9 +248,9 @@ Parallel compilation
 Many build tools support parallel compilation, which can significantly
 reduce build times.
 
-For example, Make and Ninja support the ``-j`` option to specify the
-maximum number of parallel build jobs. While Make runs build jobs
-sequentially by default, Ninja performs parallel compilation by default.
+Make, Ninja, Cargo and Meson support the ``-j`` option to specify the
+maximum number of parallel build jobs. Unlike Make, Ninja and Cargo perform
+parallel builds by default.
 
 When compiling software on the HPC, make sure that the number of
 parallel build jobs does not exceed the number of CPUs allocated to
@@ -319,7 +323,7 @@ If a ``Cargo.lock`` file is not present in the project, it is recommended to gen
 
    cargo generate-lockfile
 
-Build the project using ``cargo build --release``. 
+Build the project using ``cargo build --release --locked``. 
 The compiled binary is typically located in ``target/release/`` and can be executed directly with ``./target/release/<program>``.
 
 Additional considerations
