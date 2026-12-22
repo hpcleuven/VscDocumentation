@@ -282,8 +282,8 @@ Compile and install:
 
 .. code-block:: bash
 
-   ninja -C _build
-   ninja -C _build install
+   ninja -C _build -j "$SLURM_CPUS_PER_TASK"
+   ninja -C _build -j "$SLURM_CPUS_PER_TASK" install
 
 Add the binaries to your PATH:
 
