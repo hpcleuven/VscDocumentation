@@ -289,7 +289,7 @@ Add the binaries to your PATH:
 
 .. code-block:: bash
 
-   export PATH=$VSC_SCRATCH/my_software/tblite/bin:$PATH
+   export PATH=$VSC_SCRATCH/my_software/$VSC_OS_LOCAL/$VSC_ARCH_LOCAL/tblite/bin:$PATH
 
 Language-specific compilation: Rust and Go
 ------------------------------------------
