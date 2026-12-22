@@ -276,7 +276,7 @@ Configure the build:
 .. code-block:: bash
 
    cmake -B _build -G Ninja \
-     -DCMAKE_INSTALL_PREFIX=$VSC_SCRATCH/my_software/tblite
+     -DCMAKE_INSTALL_PREFIX=$VSC_SCRATCH/my_software/$VSC_OS_LOCAL/$VSC_ARCH_LOCAL/tblite
 
 Compile and install:
 
