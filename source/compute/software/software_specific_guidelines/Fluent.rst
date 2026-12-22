@@ -1,0 +1,283 @@
+Ansys Fluent
+~~~~~~~~~~~~
+
+.. important::
+
+   Ansys Fluent is proprietary commercial software. VSC sites **do not
+   provide licenses** for it. Research groups or departments can bring their
+   own license to use this software on our HPC clusters.
+
+   For users running Ansys Fluent on the KU Leuven/UHasselt clusters,
+   additional information is available in the
+   :ref:`Open OnDemand Fluent documentation <ood_fluent>`.
+
+On VSC clusters, Ansys Fluent may be available through two different
+software modules:
+
+- ``FLUENT``: the Ansys Fluids package, primarily including Fluent and
+  related fluid simulation tools.
+- ``ANSYS``: the broader Ansys product suite, which may include Fluent,
+  Mechanical, CFX and other components.
+
+The available modules and their included components depend on the cluster
+and software version.
+
+For detailed information on Fluent's features, solver settings and usage,
+consult the official `Ansys Fluent documentation
+<https://ansyshelp.ansys.com/public/Views/Secured/prod_page.html?pn=Fluent&pid=Fluent&lang=en>`__.
+
+License configuration
+---------------------
+
+Ansys Fluent is commercial software and requires a valid license.
+License availability and access conditions depend on your institution.
+
+If the license server is not already configured in your environment,
+you may need to specify it using the ``ANSYSLMD_LICENSE_FILE`` environment
+variable:
+
+.. code-block:: bash
+
+   export ANSYSLMD_LICENSE_FILE=port@hostname
+
+Make sure that your license supports the number of solver processes
+required for your simulation.
+
+Make sure that your license server is running and that the required license
+ports are accessible from the HPC cluster. If additional firewall ports
+need to be opened, please contact your local HPC support team.
+
+Software modules
+----------------
+
+Ansys Fluent bundles its main runtime dependencies, including its own
+MPI implementations, and generally does not require additional compiler
+or MPI modules.
+
+You can check which versions are available on your cluster using:
+
+.. code-block:: bash
+
+   module avail FLUENT
+   module avail ANSYS
+
+Load the appropriate module before launching Fluent, for example:
+
+.. code-block:: bash
+
+   module load FLUENT/2025R1
+
+Interactive use
+---------------
+
+Ansys Fluent can be used interactively to prepare simulations, configure
+solver settings and visualize results.
+
+We recommend using a Desktop session on an :ref:`Open OnDemand portal <ood>`
+to run Fluent interactively. 
+
+After loading the appropriate software module, launch Fluent using:
+
+.. code-block:: bash
+
+   fluent
+
+If you have requested a GPU for your Desktop session and hardware-accelerated
+graphics are supported, you can launch Fluent using ``vglrun fluent`` to
+improve graphics performance. For more information, see
+:ref:`Desktop <ood_desktop>`.
+
+Where available, you can also use the dedicated
+:ref:`Open OnDemand Fluent application <ood_fluent>`.
+
+The Fluent Launcher allows you to select the solver dimension, precision,
+number of solver processes and MPI implementation.
+
+Make sure that the number of solver processes does not exceed the number
+of CPU cores allocated to your interactive session.
+
+.. important::
+
+   For computationally intensive simulations, we recommend running Fluent
+   in batch mode.
+
+Running Fluent in batch mode
+----------------------------
+
+Batch mode allows simulations to run without a graphical user interface,
+making it particularly suitable for computationally intensive jobs on
+the HPC.
+
+To run a Fluent simulation in batch mode, you typically need:
+
+- A case file (``.cas`` or ``.cas.h5``) containing the simulation setup.
+- A data file (``.dat`` or ``.dat.h5``) if restarting an existing simulation.
+- A journal file (``.jou``) containing the commands that Fluent should
+  execute.
+
+Journal files can be created manually using Fluent's Text User Interface
+(TUI) commands or recorded during an interactive Fluent session.
+
+A journal file typically contains instructions to read the case file,
+initialize or restart the solution, perform iterations or time steps,
+save the results and exit Fluent.
+
+Single-node jobs
+^^^^^^^^^^^^^^^^
+
+The following example Slurm job script runs a three-dimensional,
+double-precision Fluent simulation using 16 CPU cores on a single
+compute node.
+
+.. code-block:: bash
+
+   #!/bin/bash -l
+   #SBATCH --job-name=fluent
+   #SBATCH --time=24:00:00
+   #SBATCH --nodes=1
+   #SBATCH --ntasks=16
+   #SBATCH --cpus-per-task=1
+
+   module load FLUENT/2025R1
+
+   fluent 3ddp -g -t"$SLURM_NTASKS" -i job.jou > fluent.log 2>&1
+
+The following Fluent command line options are used:
+
+- ``3ddp``: three-dimensional, double-precision solver.
+- ``-g``: run without a graphical user interface.
+- ``-t``: specify the number of solver processes.
+- ``-i``: specify the journal file.
+
+The standard output and error messages are redirected to the
+``fluent.log`` file.
+
+Multi-node jobs
+^^^^^^^^^^^^^^^
+
+Multi-node jobs should preferably be carried out on cluster partitions
+equipped with a high-speed network interconnect, such as InfiniBand.
+
+For multi-node execution, Fluent needs information about the compute
+nodes allocated to the job. This can be provided through a host file
+generated from the job allocation.
+
+The following example Slurm job script runs Fluent across two compute
+nodes, using 32 CPU cores per node.
+
+.. code-block:: bash
+
+   #!/bin/bash -l
+   #SBATCH --job-name=fluent
+   #SBATCH --time=24:00:00
+   #SBATCH --nodes=2
+   #SBATCH --ntasks-per-node=32
+   #SBATCH --cpus-per-task=1
+
+   module load FLUENT/2025R1
+
+   HOSTFILE=$(mktemp)
+   scontrol show hostnames "$SLURM_JOB_NODELIST" > "$HOSTFILE"
+
+   fluent 3ddp -g -t"$SLURM_NTASKS" -cnf="$HOSTFILE" \
+       -i job.jou > fluent.log 2>&1
+
+   rm -f "$HOSTFILE"
+
+The ``-cnf`` option specifies the host file containing the names of the
+allocated compute nodes.
+
+Adjust the software module, computational resources, partition and
+account according to the cluster you are using and the requirements
+of your simulation.
+
+Depending on the cluster and Fluent version, additional MPI and network
+settings may be required, as described below.
+
+MPI and network settings
+------------------------
+
+Ansys Fluent includes its own MPI implementations for parallel
+execution. Intel MPI is the default MPI implementation in many Fluent releases.
+
+Depending on the cluster configuration and software version, Fluent
+may encounter MPI startup or communication problems.
+
+Intel MPI
+^^^^^^^^^
+
+On some VSC clusters, environment variables inherited from the HPC
+software environment may interfere with Fluent's bundled Intel MPI
+implementation.
+
+If you encounter MPI startup problems, the following settings may help:
+
+.. code-block:: bash
+
+   export I_MPI_HYDRA_BOOTSTRAP=ssh
+   unset I_MPI_HYDRA_BOOTSTRAP_EXEC_EXTRA_ARGS
+
+These settings instruct Intel MPI to use SSH for launching processes
+and remove potentially incompatible bootstrap arguments.
+
+For single-node jobs, you can also restrict Intel MPI communication
+to shared memory:
+
+.. code-block:: bash
+
+   export I_MPI_FABRICS=shm
+
+This avoids the initialization of network communication libraries.
+
+For multi-node jobs, network communication must remain enabled.
+The appropriate communication settings depend on the cluster hardware
+and the MPI version bundled with Fluent. For example, multi-node jobs using
+a partition equipped with InfiniBand can explicitly select this interconnect
+using the ``-pinfiniband`` option, where supported by the Fluent version.
+
+
+Open MPI
+^^^^^^^^
+
+You can also use Fluent's bundled Open MPI implementation, where supported.
+
+When using the graphical Fluent Launcher, select
+**Parallel Settings > MPI Types > openmpi**.
+
+When running Fluent from the command line, specify the
+``-mpi=openmpi`` option. For example:
+
+.. code-block:: bash
+
+   fluent 3ddp -g -mpi=openmpi -t"$SLURM_NTASKS" \
+       -i job.jou > fluent.log 2>&1
+
+For multi-node jobs, also provide the host file using the ``-cnf``
+option, as shown above.
+
+Cluster-specific settings
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. tab-set::
+   :sync-group: vsc-sites
+
+   .. tab-item:: UGent
+      :sync: ug
+
+      If you encounter MPI startup problems on Tier-1 Hortense when using Intel MPI,
+      apply the following settings after loading the software module and
+      before launching Fluent.
+
+      .. code-block:: bash
+
+         unset SLURM_EXPORT_ENV
+         export I_MPI_COLL_EXTERNAL=0
+
+
+The required MPI and network settings may differ between clusters and
+Fluent versions. If you encounter MPI startup or communication problems,
+contact your local HPC support team.
+
+Avoid loading additional MPI or communication library modules unless
+required for your specific configuration, as these may interfere with
+the libraries bundled with Fluent.
