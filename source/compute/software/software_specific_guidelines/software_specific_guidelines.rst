@@ -8,5 +8,5 @@ Software-specific guidelines
 
    matlab
    R
-   VASP
    STAR-CCM+
+   VASP
