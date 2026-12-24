@@ -180,6 +180,20 @@ html[data-theme="dark"] .sd-bg-sofia {
     color: black;
 }
 
+/* Globus button custom color */
+html .sd-btn-globus,
+html .sd-btn-globus:visited {
+    background-color: #0074af;  /* Globus blue (primary color of globus.org) */
+    border-color: #0074af;
+    color: white;
+}
+html .sd-btn-globus:hover,
+html .sd-btn-globus:focus {
+    background-color: #005d8c;  /* darker Globus blue */
+    border-color: #005d8c;
+    color: white;
+}
+
 /* hide caption lable in code-blocks */
 .code-block-caption .caption-number { display: none; }
 /* line numbers in codeblocks on transparent column */

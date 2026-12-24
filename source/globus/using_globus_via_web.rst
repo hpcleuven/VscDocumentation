@@ -6,8 +6,18 @@
 Globus web interface
 ====================
 
-This section teaches you how to manage, transfer and share files from the Globus `Globus Web Interface`_.
+This section teaches you how to manage, transfer and share files from the Globus Web Interface.
 
+.. card::
+   :width: 50%
+   :margin: 2 4 auto auto
+   :text-align: center
+
+   .. button-link:: https://app.globus.org/
+      :class: sd-btn-globus
+      :expand:
+
+      :fas:`cloud-upload-alt` **Globus Web Interface**
 
 Managing files
 --------------
@@ -33,6 +43,51 @@ You can move to other folders in two ways:
 
 
 If you ever want to go back to the previous level, you can click on the button 'up one folder'.
+
+To jump directly to your personal folders, you need their paths. Print the path of a storage partition in a shell on the cluster (*e.g.* ``echo $VSC_DATA``), paste it in the 'Path' textbox and press 'enter'.
+
+.. tab-set::
+   :sync-group: vsc-sites
+
+   .. tab-item:: VUB
+      :sync: vub
+
+      Common paths in the collection **VSC VUB Hydra**:
+
+      .. list-table::
+         :header-rows: 1
+
+         * - Storage partition
+           - Example path for vsc10001
+         * - ``$VSC_HOME``
+           - ``/user/brussel/100/vsc10001/``
+         * - ``$VSC_DATA``
+           - ``/data/brussel/100/vsc10001/``
+         * - ``$VSC_SCRATCH``
+           - ``/scratch/brussel/100/vsc10001/``
+         * - ``$VSC_DATA_VO_USER``
+           - ``/data/brussel/vo/000/bvoXXXXX/vsc10001/``
+         * - ``$VSC_SCRATCH_VO_USER``
+           - ``/scratch/brussel/vo/000/bvoXXXXX/vsc10001/``
+
+   .. tab-item:: Tier-1 sofia
+      :sync: sofia
+
+      Common paths in the collection **VSC sofia projects**:
+
+      .. list-table::
+         :header-rows: 1
+
+         * - Storage
+           - Path
+         * - Project directories
+           - ``/sofia/projects/t1cd-yyxxnnn``
+         * - Home directory (``$HOME``/``$VSC_SCRATCH``)
+           - ``/sofia/user/vsc10001``
+
+      **sofia** does not mount ``$VSC_HOME`` or ``$VSC_DATA``.
+
+.. tip:: Create bookmarks in Globus to easily access your folders.
 
 
 Uploading/downloading files via HTTPS
